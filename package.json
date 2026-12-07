@@ -19,6 +19,8 @@
     "check": "biome check"
   },
   "dependencies": {
+    "@mantine/core": "^9.9.0",
+    "@mantine/hooks": "^9.9.0",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query": "5.108.6",
     "@tanstack/react-query-devtools": "5.108.6",
@@ -39,6 +41,9 @@
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "postcss": "^8.5.34",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
   },
