@@ -1,5 +1,8 @@
 import { createTheme } from "@mantine/core";
 
 export const theme = createTheme({
-	primaryColor: "blue",
+	primaryColor: "yellow",
+	primaryShade: { light: 6, dark: 5 },
+	autoContrast: true,
+	defaultRadius: "md",
 });

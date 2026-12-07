@@ -32,7 +32,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
-				title: "TanStack Start Starter",
+				title: "Leoboxd",
 			},
 		],
 		links: [
@@ -53,11 +53,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en" {...mantineHtmlProps}>
 			<head>
-				<ColorSchemeScript defaultColorScheme="auto" />
+				<ColorSchemeScript defaultColorScheme="dark" />
 				<HeadContent />
 			</head>
 			<body>
-				<MantineProvider theme={theme} defaultColorScheme="auto">
+				<MantineProvider theme={theme} defaultColorScheme="dark">
 					{children}
 				</MantineProvider>
 				<TanStackDevtools

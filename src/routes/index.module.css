@@ -1,0 +1,22 @@
+.header {
+	border-bottom: 1px solid var(--mantine-color-dark-5);
+	background-color: color-mix(
+		in srgb,
+		var(--mantine-color-dark-8) 85%,
+		transparent
+	);
+	backdrop-filter: blur(8px);
+	z-index: 100;
+
+	@media (min-width: 48em) {
+		position: sticky;
+		top: 0;
+	}
+}
+
+.wordmark {
+	font-size: var(--mantine-font-size-xl);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--mantine-primary-color-filled);
+}
