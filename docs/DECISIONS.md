@@ -10,3 +10,6 @@ built it. Leaning into SSR is also beneficial for marketing and growth since it 
 I chose TanStack Start specifically because I wanted to use TanStack Router regardless so might as well keep it all within the same tooling family.
 
 ### Styling
+
+I decided on Mantine UI component library. It's simple enough to get the app going and I've never used it before so I wanted to experiment since I heard
+good things about it.
