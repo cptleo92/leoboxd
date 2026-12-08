@@ -2,6 +2,9 @@
   "name": "leoboxd",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "imports": {
     "#/*": "./src/*"
   },
@@ -10,12 +13,14 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
+    "start": "npm run build && node .output/server/index.mjs",
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
+    "@mantine/core": "^9.9.0",
+    "@mantine/hooks": "^9.9.0",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query": "5.108.6",
     "@tanstack/react-query-devtools": "5.108.6",
@@ -25,8 +30,7 @@
     "@tanstack/react-start": "1.170.1",
     "nitro": "3.0.260610-beta",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.18"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
@@ -37,6 +41,9 @@
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
+    "postcss": "^8.5.34",
+    "postcss-preset-mantine": "^1.18.0",
+    "postcss-simple-vars": "^7.0.1",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
   },
