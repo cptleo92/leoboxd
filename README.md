@@ -37,6 +37,7 @@ npm run dev
 
 - [TanStack Start](https://tanstack.com/start) (React, file-based routing, SSR, server functions)
 - [TanStack Query](https://tanstack.com/query)
+- [Mantine](https://mantine.dev/) for UI components
 - [Biome](https://biomejs.dev/)
 - [Nitro](https://nitro.build/) as the Node server adapter
 
@@ -44,8 +45,12 @@ npm run dev
 
 ```
 src/
-  routes/        File-based routes (__root.tsx is the app shell)
+  routes/        File-based routes (__root.tsx is the app shell, index.tsx is the movie grid)
+  components/    UI components (movie card, grid, filters)
+  lib/           Data access (getMovies) and TMDB types, genres, image helpers
+  data/          Sample /discover/movie response used until the live API is wired up
   integrations/  TanStack Query provider and devtools
+  theme.ts       Mantine theme
   router.tsx     Router setup
 docs/
   DECISIONS.md   Design decisions and trade-offs
