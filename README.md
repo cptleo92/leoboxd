@@ -4,7 +4,7 @@ A small web app that fetches movies from [The Movie Database (TMDB)](https://www
 
 ## Requirements
 
-- Node `^20.19.0 || >=22.12.0`
+- Node `>=22.12.0`
 
 ## Getting Started
 
