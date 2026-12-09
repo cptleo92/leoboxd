@@ -7,6 +7,8 @@ import { z } from "zod";
 export const movieSchema = z.object({
 	id: z.number(),
 	title: z.string(),
+	// Shown on the back of the card. TMDB sends "" when it has none.
+	overview: z.string().catch(""),
 	poster_path: z.string().nullable(),
 	vote_average: z.number(),
 	vote_count: z.number(),

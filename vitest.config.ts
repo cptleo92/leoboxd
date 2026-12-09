@@ -4,7 +4,9 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	resolve: { tsconfigPaths: true },
 	test: {
+		// Component tests opt into jsdom with a `@vitest-environment jsdom` comment.
 		environment: "node",
-		include: ["src/**/*.test.ts"],
+		include: ["src/**/*.test.{ts,tsx}"],
+		setupFiles: ["src/test/setup.ts"],
 	},
 });
