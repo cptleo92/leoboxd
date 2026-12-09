@@ -66,6 +66,7 @@ describe("discoverMovies", () => {
 		expect(data.results).toHaveLength(discoverFixture.results.length);
 		expect(Object.keys(data.results[0]).sort()).toEqual([
 			"id",
+			"overview",
 			"poster_path",
 			"release_date",
 			"title",
@@ -110,6 +111,17 @@ describe("discoverMovies", () => {
 		expect(data.results).toHaveLength(discoverFixture.results.length - 1);
 		expect(data.results[0]).toMatchObject({ id: first.id, release_date: null });
 		expect(data.results.map((m) => m.id)).not.toContain(second.id);
+	});
+
+	it("falls back to an empty overview when TMDB omits it", async () => {
+		const [first, ...rest] = discoverFixture.results;
+		respondWith({
+			...discoverFixture,
+			results: [{ ...first, overview: undefined }, ...rest],
+		});
+		const data = await discoverMovies(DEFAULT_FILTERS);
+
+		expect(data.results[0]).toMatchObject({ id: first.id, overview: "" });
 	});
 
 	it("maps a non-JSON body to a readable error", async () => {

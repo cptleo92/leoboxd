@@ -21,11 +21,111 @@
 	}
 }
 
-.poster {
+/* Poster and overview stack in the same 2:3 box, so flipping never changes
+ * the card's height. */
+.faces {
+	--toggle-inset: 6px;
+	--toggle-size: 28px;
+
+	position: relative;
+	cursor: pointer;
 	background-color: var(--mantine-color-dark-5);
 }
 
+.poster,
+.overview {
+	position: absolute;
+	inset: 0;
+	transition:
+		opacity 250ms ease,
+		transform 250ms ease;
+}
+
+.poster {
+	& > * {
+		height: 100%;
+	}
+}
+
+.overview {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: var(--mantine-spacing-sm);
+	background-color: var(--mantine-color-dark-7);
+	opacity: 0;
+	transform: translateY(8px);
+	pointer-events: none;
+	cursor: auto;
+
+	/* Reserve the corner the toggle button covers, so the first lines wrap
+	 * around it instead of running underneath. */
+	&::before {
+		content: "";
+		float: right;
+		width: calc(
+			var(--toggle-inset) +
+			var(--toggle-size) +
+			4px -
+			var(--mantine-spacing-sm)
+		);
+		height: calc(
+			var(--toggle-inset) +
+			var(--toggle-size) -
+			var(--mantine-spacing-sm)
+		);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mantine-primary-color-filled);
+		outline-offset: -2px;
+	}
+}
+
+.faces[data-flipped] {
+	.poster {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+
+	.overview {
+		opacity: 1;
+		transform: none;
+		pointer-events: auto;
+	}
+}
+
+.toggle {
+	position: absolute;
+	/* Sits before the overview in the DOM for tab order, so lift it above. */
+	z-index: 1;
+	top: var(--toggle-inset);
+	right: var(--toggle-inset);
+	display: grid;
+	place-items: center;
+	width: var(--toggle-size);
+	height: var(--toggle-size);
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	color: var(--mantine-color-white);
+	background-color: rgb(0 0 0 / 0.55);
+	cursor: pointer;
+	transition: background-color 150ms ease;
+
+	&:hover,
+	&[aria-pressed="true"] {
+		color: var(--mantine-color-black);
+		background-color: var(--mantine-primary-color-filled);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mantine-primary-color-filled);
+		outline-offset: 2px;
+	}
+}
+
 .placeholder {
+	height: 100%;
 	border-bottom: 1px solid var(--mantine-color-dark-4);
 }
 
@@ -40,4 +140,11 @@
 .rating {
 	color: var(--mantine-primary-color-filled);
 	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.poster,
+	.overview {
+		transition: none;
+	}
 }
