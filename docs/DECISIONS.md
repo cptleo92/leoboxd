@@ -9,6 +9,8 @@ I went with a framework because it lets me solve the problem in less code. There
 built it. Leaning into SSR is also beneficial for marketing and growth since it makes SEO and link previews very easy for devs to handle.
 I chose TanStack Start specifically because I wanted to use TanStack Router regardless so might as well keep it all within the same tooling family.
 
+That said, the API key provided can only be accepted as a query param, which means it's still technically visible in server logs.
+
 ### UI
 
 I decided on Mantine UI component library. It's simple enough to get the app going and I've never used it before so I wanted to experiment since I've heard
