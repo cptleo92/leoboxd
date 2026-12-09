@@ -5,7 +5,7 @@ import classes from "./MovieCard.module.css";
 
 const numberFormat = new Intl.NumberFormat("en-US");
 
-export function MovieCard({ movie }: { movie: DiscoverMovie }) {
+export const MovieCard = ({ movie }: { movie: DiscoverMovie }) => {
 	const src = posterUrl(movie.poster_path);
 	const year = movie.release_date?.slice(0, 4);
 	const votes = `${numberFormat.format(movie.vote_count)} ${movie.vote_count === 1 ? "vote" : "votes"}`;
@@ -49,4 +49,4 @@ export function MovieCard({ movie }: { movie: DiscoverMovie }) {
 			</div>
 		</Card>
 	);
-}
+};

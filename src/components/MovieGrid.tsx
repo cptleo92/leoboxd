@@ -7,7 +7,7 @@ interface MovieGridProps {
 	onResetFilters: () => void;
 }
 
-export function MovieGrid({ movies, onResetFilters }: MovieGridProps) {
+export const MovieGrid = ({ movies, onResetFilters }: MovieGridProps) => {
 	if (movies.length === 0) {
 		return (
 			<Stack align="center" gap="xs" py={80}>
@@ -33,4 +33,4 @@ export function MovieGrid({ movies, onResetFilters }: MovieGridProps) {
 			))}
 		</SimpleGrid>
 	);
-}
+};

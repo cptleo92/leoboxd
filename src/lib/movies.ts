@@ -1,5 +1,4 @@
-import sample from "#/data/sample-discover.json";
-import type { DiscoverMovie, DiscoverResponse } from "./tmdb/types";
+import { z } from "zod";
 
 export const SORT_OPTIONS = ["popularity.desc", "popularity.asc"] as const;
 export type SortOption = (typeof SORT_OPTIONS)[number];
@@ -7,37 +6,40 @@ export type SortOption = (typeof SORT_OPTIONS)[number];
 /** Minimum vote count when "exclude low votes" is checked. */
 export const MIN_VOTE_COUNT = 50;
 
-export interface MovieFilters {
-	/** Genre ids; a movie must match ALL of them (TMDB `with_genres=a,b`). */
-	genres: number[];
-	/** TMDB `sort_by`. */
-	sort: SortOption;
-	/** When true, maps to TMDB `vote_count.gte=MIN_VOTE_COUNT`. */
-	excludeLowVotes: boolean;
-}
-
-export const DEFAULT_FILTERS: MovieFilters = {
-	genres: [],
-	sort: "popularity.desc",
-	excludeLowVotes: false,
-};
-
 /**
- * Returns movies matching the filters.
- *
- * Stand-in: filters and sorts the sample `/discover/movie` response in memory.
- * Issue #2 replaces the body with a server-side TMDB call taking the same input.
+ * Filter state, parsed from URL search params and validated again on the
+ * server. Missing or invalid values fall back to their defaults.
  */
-export function getMovies(filters: MovieFilters): DiscoverMovie[] {
-	const { results } = sample as DiscoverResponse;
-	const direction = filters.sort === "popularity.asc" ? 1 : -1;
+export const movieFiltersSchema = z.object({
+	/** Genre ids; a movie must match ALL of them (TMDB `with_genres=a,b`). */
+	genres: z.array(z.number().int()).catch([]),
+	/** TMDB `sort_by`. */
+	sort: z.enum(SORT_OPTIONS).catch("popularity.desc"),
+	/** When true, maps to TMDB `vote_count.gte=MIN_VOTE_COUNT`. */
+	excludeLowVotes: z.boolean().catch(false),
+});
 
-	return results
-		.filter((movie) =>
-			filters.genres.every((id) => movie.genre_ids.includes(id)),
-		)
-		.filter(
-			(movie) => !filters.excludeLowVotes || movie.vote_count >= MIN_VOTE_COUNT,
-		)
-		.sort((a, b) => direction * (a.popularity - b.popularity));
-}
+export type MovieFilters = z.infer<typeof movieFiltersSchema>;
+
+export const DEFAULT_FILTERS: MovieFilters = movieFiltersSchema.parse({});
+
+/** Maps filters to TMDB `GET /discover/movie` query params (page 1 only). */
+export const toDiscoverQuery = (
+	filters: MovieFilters,
+): Record<string, string> => {
+	const query: Record<string, string> = {
+		sort_by: filters.sort,
+		// defaults
+		page: "1",
+		include_adult: "false",
+		include_video: "false",
+		language: "en-US",
+	};
+	if (filters.genres.length > 0) {
+		query.with_genres = filters.genres.join(",");
+	}
+	if (filters.excludeLowVotes) {
+		query["vote_count.gte"] = String(MIN_VOTE_COUNT);
+	}
+	return query;
+};

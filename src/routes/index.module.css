@@ -20,3 +20,13 @@
 	letter-spacing: -0.02em;
 	color: var(--mantine-primary-color-filled);
 }
+
+.results {
+	transition: opacity 150ms ease;
+
+	&[data-loading] {
+		opacity: 0.5;
+		/* Skip the dim for fast (cached) loads so it doesn't flash. */
+		transition-delay: 150ms;
+	}
+}
